@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="id" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Creative Digital Portfolio - Crafting Timeless Digital Worlds with Multi-Phunk Aesthetics">
+<title>Multi-Phunk Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/_sdk/element_sdk.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&amp;family=Rajdhani:wght@300;400;500;600;700&amp;family=Orbitron:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body { box-sizing: border-box; }
+
+:root {
+--primary-bg: #0a0a0f;
+--secondary-surface: #1a1a2e;
+--text-color: #e8e6e3;
+--primary-action: #c9a227;
+--secondary-action: #4a9eff;
+}
+
+.light-mode {
+--primary-bg: #f5f0e6;
+--secondary-surface: #ffffff;
+--text-color: #1a1a2e;
+--primary-action: #2d5a27;
+--secondary-action: #d4a574;
+}
+
+* { scrollbar-width: thin; scrollbar-color: var(--primary-action) var(--secondary-surface); }
+
+.font-patina { font-family: 'Cinzel Decorative', serif; }
+.font-modern { font-family: 'Rajdhani', sans-serif; }
+.font-tech { font-family: 'Orbitron', monospace; }
+
+.glass-effect {
+background: rgba(26, 26, 46, 0.8);
+backdrop-filter: blur(20px);
+border: 1px solid rgba(201, 162, 39, 0.2);
+}
+
+.light-mode .glass-effect {
+background: rgba(255, 255, 255, 0.9);
+border: 1px solid rgba(45, 90, 39, 0.2);
+}
+
+.metal-texture {
+background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4e 50%, #1a1a2e 100%);
+box-shadow: inset 0 2px 4px rgba(255,255,255,0.1), inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+.gear-icon {
+animation: rotate-gear 20s linear infinite;
+}
+
+@keyframes rotate-gear {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+0%, 100% { box-shadow: 0 0 20px rgba(201, 162, 39, 0.3); }
+50% { box-shadow: 0 0 40px rgba(201, 162, 39, 0.6); }
+}
+
+@keyframes steam-rise {
+0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+50% { opacity: 0.6; }
+100% { opacity: 0; transform: translateY(-30px) scale(1.2); }
+}
+
+.steam-particle {
+animation: steam-rise 3s ease-out infinite;
+}
+
+.neon-glow {
+text-shadow: 0 0 10px var(--primary-action), 0 0 20px var(--primary-action), 0 0 30px var(--primary-action);
+}
+
+.card-hover {
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-hover:hover {
+transform: translateY(-8px) scale(1.02);
+box-shadow: 0 20px 40px rgba(201, 162, 39, 0.3);
+}
+
+.theme-indicator {
+transition: all 0.5s ease;
+}
+
+.slide-in {
+animation: slideIn 0.6s ease-out forwards;
+}
+
+@keyframes slideIn {
+from { opacity: 0; transform: translateX(-30px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-up {
+animation: fadeUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.counter-number {
+font-variant-numeric: tabular-nums;
+}
+
+.mobile-menu {
+transform: translateX(-100%);
+transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.mobile-menu.open {
+transform: translateX(0);
+}
+
+.chatbot-container {
+transition: all 0.4s ease;
+}
+
+.search-overlay {
+opacity: 0;
+visibility: hidden;
+transition: all 0.3s ease;
+}
+
+.search-overlay.active {
+opacity: 1;
+visibility: visible;
+}
+
+.parallax-layer {
+will-change: transform;
+}
+
+.theme-badge {
+position: relative;
+overflow: hidden;
+}
+
+.theme-badge::before {
+content: '';
+position: absolute;
+inset: 0;
+background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+transform: translateX(-100%);
+transition: transform 0.6s;
+}
+
+.theme-badge:hover::before {
+transform: translateX(100%);
+}
+</style>
+<style>@view-transition { navigation: auto; }</style>
+<script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full font-modern bg-[var(--primary-bg)] text-[var(--text-color)] overflow-x-hidden">
+<div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Animated Background Elements -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute top-20 left-10 w-32 h-32 opacity-10">
+<svg viewbox="0 0 100 100" class="gear-icon w-full h-full fill-current text-[var(--primary-action)]"><path d="M50 10 L55 25 L70 20 L65 35 L80 40 L65 50 L80 60 L65 65 L70 80 L55 75 L50 90 L45 75 L30 80 L35 65 L20 60 L35 50 L20 40 L35 35 L30 20 L45 25 Z" /> <circle cx="50" cy="50" r="15" />
+</svg>
+</div>
+<div class="absolute bottom-20 right-20 w-48 h-48 opacity-5" style="animation-delay: -5s;">
+<svg viewbox="0 0 100 100" class="gear-icon w-full h-full fill-current text-[var(--secondary-action)]" style="animation-direction: reverse;"><path d="M50 5 L55 20 L70 15 L67 30 L85 35 L70 45 L85 55 L70 60 L75 75 L60 70 L55 88 L45 73 L30 80 L35 65 L18 58 L33 48 L18 38 L33 33 L28 18 L43 23 Z" /> <circle cx="50" cy="50" r="12" />
+</svg>
+</div>
+<div class="steam-particle absolute top-1/3 left-1/4 w-8 h-8 rounded-full bg-[var(--text-color)] opacity-20"></div>
+<div class="steam-particle absolute top-1/2 right-1/3 w-6 h-6 rounded-full bg-[var(--primary-action)] opacity-15" style="animation-delay: 1s;"></div>
+<div class="steam-particle absolute bottom-1/3 left-1/2 w-10 h-10 rounded-full bg-[var(--secondary-action)] opacity-10" style="animation-delay: 2s;"></div>
+</div><!-- Header / Navbar -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-effect">
+<nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 lg:h-20"><!-- Logo -->
+<div class="flex-shrink-0"><a href="#beranda" class="font-patina text-xl lg:text-2xl font-bold text-[var(--primary-action)] hover:opacity-80 transition-opacity"> <span class="neon-glow" id="logo-name">ROBBY MF</span> </a>
+</div><!-- Desktop Menu -->
+<div class="hidden lg:flex items-center space-x-8"><a href="#beranda" class="nav-link text-[var(--text-color)] hover:text-[var(--primary-action)] transition-colors font-medium" data-lang-id="Beranda" data-lang-en="Home">Beranda</a> <a href="#tentang" class="nav-link text-[var(--text-color)] hover:text-[var(--primary-action)] transition-colors font-medium" data-lang-id="Tentang Saya" data-lang-en="About Me">Tentang Saya</a> <a href="#portofolio" class="nav-link text-[var(--text-color)] hover:text-[var(--primary-action)] transition-colors font-medium" data-lang-id="Portofolio" data-lang-en="Portfolio">Portofolio</a> <a href="#keahlian" class="nav-link text-[var(--text-color)] hover:text-[var(--primary-action)] transition-colors font-medium" data-lang-id="Keahlian" data-lang-en="Skills">Keahlian</a> <a href="#tema" class="nav-link text-[var(--text-color)] hover:text-[var(--primary-action)] transition-colors font-medium" data-lang-id="Tema Phunk" data-lang-en="Phunk Themes">Tema Phunk</a> <a href="#kontak" class="nav-link text-[var(--text-color)] hover:text-[var(--primary-action)] transition-colors font-medium" data-lang-id="Kontak" data-lang-en="Contact">Kontak</a>
+</div><!-- Controls -->
+<div class="flex items-center space-x-3"><!-- Search Button --> <button id="search-btn" class="p-2 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" aria-label="Search">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+</svg></button> <!-- Language Switcher --> <button id="lang-switch" class="px-3 py-1.5 rounded-lg bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] hover:text-[var(--primary-bg)] transition-all font-tech text-sm font-semibold"> ID </button> <!-- Dark/Light Mode --> <button id="theme-toggle" class="p-2 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" aria-label="Toggle theme">
+<svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+</svg>
+<svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+</svg></button> <!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" aria-label="Menu">
+<svg class="w-6 h-6 gear-icon" style="animation-duration: 3s;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+</svg></button>
+</div>
+</div>
+</nav>
+</header><!-- Mobile Menu -->
+<div id="mobile-menu" class="mobile-menu fixed inset-y-0 left-0 w-72 z-50 glass-effect lg:hidden">
+<div class="p-6">
+<div class="flex justify-between items-center mb-8"><span class="font-patina text-xl text-[var(--primary-action)]">Menu</span> <button id="close-mobile-menu" class="p-2 rounded-lg hover:bg-[var(--secondary-surface)]">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+</svg></button>
+</div>
+<nav class="space-y-4"><a href="#beranda" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" data-lang-id="Beranda" data-lang-en="Home">Beranda</a> <a href="#tentang" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" data-lang-id="Tentang Saya" data-lang-en="About Me">Tentang Saya</a> <a href="#portofolio" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" data-lang-id="Portofolio" data-lang-en="Portfolio">Portofolio</a> <a href="#keahlian" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" data-lang-id="Keahlian" data-lang-en="Skills">Keahlian</a> <a href="#tema" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" data-lang-id="Tema Phunk" data-lang-en="Phunk Themes">Tema Phunk</a> <a href="#kontak" class="mobile-nav-link block py-3 px-4 rounded-lg hover:bg-[var(--secondary-surface)] transition-colors" data-lang-id="Kontak" data-lang-en="Contact">Kontak</a>
+</nav><!-- Mobile Social Icons -->
+<div class="mt-8 flex space-x-4"><a href="#" class="p-3 rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors" style="animation: float 3s ease-in-out infinite;">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+</svg></a> <a href="#" class="p-3 rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors" style="animation: float 3s ease-in-out infinite; animation-delay: 0.5s;">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+</svg></a> <a href="#" class="p-3 rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors" style="animation: float 3s ease-in-out infinite; animation-delay: 1s;">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.757-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
+</svg></a>
+</div>
+</div>
+</div><!-- Search Overlay -->
+<div id="search-overlay" class="search-overlay fixed inset-0 z-50 flex items-start justify-center pt-32 px-4">
+<div class="absolute inset-0 bg-black/80" id="search-backdrop"></div>
+<div class="relative w-full max-w-2xl glass-effect rounded-2xl p-6">
+<div class="flex items-center space-x-4 mb-4">
+<svg class="w-6 h-6 text-[var(--primary-action)]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+</svg><input type="text" id="search-input" placeholder="Cari proyek atau keahlian..." class="flex-1 bg-transparent border-none outline-none text-lg placeholder-[var(--text-color)]/50"> <button id="close-search" class="p-2 hover:bg-[var(--secondary-surface)] rounded-lg">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+</svg></button>
+</div>
+<div class="flex flex-wrap gap-2 mb-4"><span class="text-sm text-[var(--text-color)]/60" data-lang-id="Filter:" data-lang-en="Filter:">Filter:</span> <button class="filter-btn px-3 py-1 text-sm rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors">Cyberphunk</button> <button class="filter-btn px-3 py-1 text-sm rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors">Steamphunk</button> <button class="filter-btn px-3 py-1 text-sm rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors">Solarpunk</button> <button class="filter-btn px-3 py-1 text-sm rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors">Web</button> <button class="filter-btn px-3 py-1 text-sm rounded-full bg-[var(--secondary-surface)] hover:bg-[var(--primary-action)] transition-colors">Game</button>
+</div>
+<div id="search-results" class="space-y-2 max-h-64 overflow-y-auto">
+<p class="text-[var(--text-color)]/50 text-center py-4" data-lang-id="Ketik untuk mencari..." data-lang-en="Type to search...">Ketik untuk mencari...</p>
+</div>
+</div>
+</div><!-- Main Content -->
+<main class="relative z-10"><!-- Hero Section -->
+<section id="beranda" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"><!-- Animated Background -->
+<div class="absolute inset-0 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-[var(--primary-bg)] via-[var(--secondary-surface)] to-[var(--primary-bg)]"></div>
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[var(--primary-action)]/10 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[var(--secondary-action)]/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+</div>
+<div class="relative z-10 text-center px-4 max-w-5xl mx-auto"><!-- Theme Indicator -->
+<div id="theme-indicator" class="theme-indicator mb-6 inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-effect"><span class="w-2 h-2 rounded-full bg-[var(--primary-action)] animate-pulse"></span> <span class="text-sm font-tech text-[var(--primary-action)]" id="current-theme">CYBERPHUNK MODE</span>
+</div><!-- Name -->
+<h1 id="hero-name-display" class="font-patina text-5xl sm:text-6xl lg:text-8xl font-bold mb-4 neon-glow text-[var(--primary-action)] fade-up">NAMA ANDA</h1><!-- Profession -->
+<p id="hero-profession-display" class="font-tech text-xl sm:text-2xl lg:text-3xl text-[var(--secondary-action)] mb-6 fade-up" style="animation-delay: 0.2s;">Creative Developer &amp; Digital Artist</p><!-- Tagline -->
+<p id="hero-tagline-display" class="font-modern text-lg sm:text-xl lg:text-2xl text-[var(--text-color)]/80 mb-10 max-w-2xl mx-auto fade-up" style="animation-delay: 0.4s;">"Crafting Timeless Digital Worlds"</p><!-- CTA Buttons -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up" style="animation-delay: 0.6s;"><a href="#portofolio" class="group px-8 py-4 bg-[var(--primary-action)] text-[var(--primary-bg)] font-bold rounded-xl hover:scale-105 transition-all duration-300 flex items-center space-x-2" style="animation: pulse-glow 2s ease-in-out infinite;"> <span data-lang-id="Lihat Portofolio" data-lang-en="View Portfolio">Lihat Portofolio</span>
+<svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+</svg></a> <button class="px-8 py-4 border-2 border-[var(--secondary-action)] text-[var(--secondary-action)] font-bold rounded-xl hover:bg-[var(--secondary-action)] hover:text-[var(--primary-bg)] transition-all duration-300 flex items-center space-x-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><span data-lang-id="Unduh CV" data-lang-en="Download CV">Unduh CV</span> </button>
+</div><!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+<svg class="w-8 h-8 text-[var(--primary-action)]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+</div>
+</div>
+</section><!-- Statistics Section -->
+<section class="py-16 px-4 relative">
+<div class="max-w-6xl mx-auto">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="glass-effect rounded-2xl p-8 text-center card-hover">
+<div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--primary-action)]/20 flex items-center justify-center">
+<svg class="w-8 h-8 text-[var(--primary-action)]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+</div>
+<p id="stat-years" class="counter-number font-patina text-4xl lg:text-5xl font-bold text-[var(--primary-action)] mb-2">5+</p>
+<p class="font-modern text-[var(--text-color)]/70" data-lang-id="Tahun Pengalaman" data-lang-en="Years Experience">Tahun Pengalaman</p>
+</div>
+<div class="glass-effect rounded-2xl p-8 text-center card-hover">
+<div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--secondary-action)]/20 flex items-center justify-center"><svg class="w-8 h-8 text-[var(--secondary-action)]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+</svg>
+</div>
+<p id="stat-projects" class="counter-number font-patina text-4xl lg:text-5xl font-bold text-[var(--secondary-action)] mb-2">50+</p>
+<p class="font-modern text-[var(--text-color)]/70" data-lang-id="Proyek Selesai" data-lang-en="Projects Completed">Proyek Selesai</p></div>
+<div class="glass-effect rounded-2xl p-8 text-center card-hover">
+<div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--primary-action)]/20 flex items-center justify-center">
+<svg class="w-8 h-8 text-[var(--primary-action)]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+</div>
+<p id="stat-clients" class="counter-number font-patina text-4xl lg:text-5xl font-bold text-[var(--primary-action)] mb-2">30+</p>
+<p class="font-modern text-[var(--text-color)]/70" data-lang-id="Klien &amp; Kolaborasi" data-lang-en="Clients &amp; Collaborations">Klien &amp; Kolaborasi</p>
+</div>
+</div>
+</div>
+</section><!-- About Section -->
+<section id="tentang" class="py-20 px-4 relative">
+<div class="max-w-6xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-12 items-center"><!-- Avatar/Image Side --><div class="relative">
+<div class="aspect-square max-w-md mx-auto relative"><!-- Decorative Elements -->
+<div class="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[var(--primary-action)]/30 to-[var(--secondary-action)]/30 blur-2xl"></div>
+<div class="relative glass-effect rounded-3xl p-8 overflow-hidden"><!-- Phunk Style Avatar -->
+<div class="aspect-square rounded-2xl bg-gradient-to-br from-[var(--secondary-surface)] to-[var(--primary-bg)] flex items-center justify-center overflow-hidden">
+<svg viewbox="0 0 200 200" class="w-full h-full"><!-- Background Pattern --> <defs><lineargradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:var(--primary-action);stop-opacity:0.3" />
+<stop offset="100%" style="stop-color:var(--secondary-action);stop-opacity:0.3" />
+</lineargradient>
+<pattern id="gearPattern" x="0" y="0" width="40" height="40" patternunits="userSpaceOnUse">
+<circle cx="20" cy="20" r="8" fill="none" stroke="var(--primary-action)" stroke-width="1" opacity="0.2" /></pattern>
+</defs> <rect width="200" height="200" fill="url(#gearPattern)" /> <!-- Stylized Head --> <ellipse cx="100" cy="90" rx="50" ry="55" fill="var(--text-color)" opacity="0.9" /> <!-- Cyber Eyes --> <rect x="70" y="75" width="25" height="10" rx="2" fill="var(--primary-action)">
+<animate attributename="opacity" values="1;0.5;1" dur="2s" repeatcount="indefinite" />
+</rect> <rect x="105" y="75" width="25" height="10" rx="2" fill="var(--secondary-action)"><animate attributename="opacity" values="0.5;1;0.5" dur="2s" repeatcount="indefinite" />
+</rect> <!-- Goggles Frame --> <path d="M60 80 Q100 65 140 80" fill="none" stroke="var(--primary-action)" stroke-width="4" /> <!-- Mechanical Elements --> <circle cx="55" cy="95" r="8" fill="none" stroke="var(--secondary-action)" stroke-width="2">
+<animatetransform attributename="transform" type="rotate" from="0 55 95" to="360 55 95" dur="5s" repeatcount="indefinite" />
+</circle> <circle cx="145" cy="95" r="8" fill="none" stroke="var(--secondary-action)" stroke-width="2"<animatetransform attributename="transform" type="rotate" from="360 145 95" to="0 145 95" dur="5s" repeatcount="indefinite" />
+</circle> <!-- Steam/Smoke --> <circle cx="70" cy="140" r="4" fill="var(--text-color)" opacity="0.3">
+<animate attributename="cy" values="140;120;140" dur="3s" repeatcount="indefinite" />
+<animate attributename="opacity" values="0.3;0;0.3" dur="3s" repeatcount="indefinite" />
+</circle> <circle cx="130" cy="145" r="3" fill="var(--text-color)" opacity="0.2">
+<animate attributename="cy" values="145;125;145" dur="3.5s" repeatcount="indefinite" /><animate attributename="opacity" values="0.2;0;0.2" dur="3.5s" repeatcount="indefinite" />
+</circle> <!-- Shoulders/Body Base --> <path d="M40 180 Q100 150 160 180 L160 200 L40 200 Z" fill="var(--secondary-surface)" /> <!-- Chest Emblem --> <circle cx="100" cy="175" r="12" fill="var(--primary-action)" opacity="0.8">
+<animate attributename="r" values="12;14;12" dur="2s" repeatcount="indefinite" />
+</circle>
+</svg>
+</div><!-- Floating Badges --><div class="absolute -top-4 -right-4 px-3 py-1 rounded-full bg-[var(--primary-action)] text-[var(--primary-bg)] text-sm font-tech" style="animation: float 3s ease-in-out infinite;">
+��� Available
+</div>
+</div>
+</div>
+</div><!-- Text Content -->
+<div class="space-y-6">
+<div class="inline-block px-4 py-2 rounded-full glass-effect mb-4"><span class="text-sm font-tech text-[var(--primary-action)]" data-lang-id="Tentang Saya" data-lang-en="About Me">Tentang Saya</span></div>
+<h2 class="font-patina text-3xl lg:text-4xl font-bold text-[var(--primary-action)]" data-lang-id="Pelajar &amp; Calon Arsitek" data-lang-en="Student &amp; Aspiring Architect">Pelajar &amp; Calon Arsitek</h2>
+<p class="text-lg text-[var(--text-color)]/80 leading-relaxed" data-lang-id="Saya adalah pelajar di SMAN 1 Subang yang memiliki ketertarikan pada bidang Arsitektur, Gambar dan Teknologi. Saya terbiasa dengan kedisiplinan, tanggung jawab, serta kegiatan yang menanamkan nilai kerja sama." data-lang-en="I am a student at SMAN 1 Subang with interests in Architecture, Drawing and Technology. I am accustomed to discipline, responsibility, and activities that instill the value of cooperation.">Saya adalah pelajar di SMAN 1 Subang yang memiliki ketertarikan pada bidang Arsitektur, Gambar dan Teknologi. Saya terbiasa dengan kedisiplinan, tanggung jawab, serta kegiatan yang menanamkan nilai kerja sama.</p><p class="text-[var(--text-color)]/70 leading-relaxed" data-lang-id="Saya memiliki cita-cita untuk menjadi pengusaha sukses dan berkarier sesuai bidang studi saya. Dengan menguasai software desain seperti AutoCAD, SketchUp, dan Revit, saya siap berkontribusi dalam merancang bangunan yang fungsional dan estetis." data-lang-en="I aspire to become a successful entrepreneur and build a career in my field of study. By mastering design software such as AutoCAD, SketchUp, and Revit, I am ready to contribute to designing functional and aesthetic buildings.">Saya memiliki cita-cita untuk menjadi pengusaha sukses dan berkarier sesuai bidang studi saya. Dengan menguasai software desain seperti AutoCAD, SketchUp, dan Revit, saya siap berkontribusi dalam merancang bangunan yang fungsional dan estetis.</p><!-- Quick Info --><p class="text-[var(--text-color)]/70 leading-relaxed" data-lang-id="Saya memiliki cita-cita untuk menjadi pengusaha sukses dan berkarier sesuai bidang studi saya. Dengan menguasai software desain seperti AutoCAD, SketchUp, dan Revit, saya siap berkontribusi dalam merancang bangunan yang fungsional dan estetis." data-lang-en="I aspire to become a successful entrepreneur and build a career in my field of study. By mastering design software such as AutoCAD, SketchUp, and Revit, I am ready to contribute to designing functional and aesthetic buildings.">Saya memiliki cita-cita untuk menjadi pengusaha sukses dan berkarier sesuai bidang studi saya. Dengan menguasai software desain seperti AutoCAD, SketchUp, dan Revit, saya siap berkontribusi dalam merancang bangunan yang fungsional dan estetis.</p><!-- Quick Info --><div class="grid grid-cols-2 gap-4 pt-4">
+<div class="glass-effect rounded-xl p-4">
+<p class="text-sm text-[var(--text-color)]/60 mb-1" data-lang-id="Lokasi" data-lang-en="Location">Lokasi</p>
+<p class="font-medium">Subang, Jawa Barat 🇮🇩</p>
+</div>
+<div class="glass-effect rounded-xl p-4">
+<p class="text-sm text-[var(--text-color)]/60 mb-1" data-lang-id="Spesialisasi" data-lang-en="Specialization">Spesialisasi</p>
+<p class="font-medium">Arsitektur &amp; Desain</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Skills Section --><section id="keahlian" class="py-20 px-4 relative bg-[var(--secondary-surface)]/30">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-16">
+<div class="inline-block px-4 py-2 rounded-full glass-effect mb-4"><span class="text-sm font-tech text-[var(--primary-action)]" data-lang-id="Keahlian" data-lang-en="Skills">Keahlian</span>
+</div>
+<h2 class="font-patina text-3xl lg:text-4xl font-bold text-[var(--primary-action)]" data-lang-id="Arsenal Teknologi" data-lang-en="Tech Arsenal">Arsenal Teknologi</h2></div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"><!-- Skill Cards -->
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group">
+<div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">📐</span></div>
+<p class="font-medium">AutoCAD</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-blue-500 rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group"><div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-red-500/20 to-red-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">🏗️</span>
+</div>
+<p class="font-medium">SketchUp</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-red-500 rounded-full" style="width: 80%;"></div></div>
+</div>
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group">
+<div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">🏛️</span>
+</div>
+<p class="font-medium">Revit</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden"><div class="h-full bg-orange-500 rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group">
+<div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">🎨</span>
+</div>
+<p class="font-medium">Adobe Suite</p><div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-purple-500 rounded-full" style="width: 70%;"></div>
+</div>
+</div>
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group">
+<div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-green-500/20 to-green-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">♻️</span></div>
+<p class="font-medium">Desain Berkelanjutan</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-green-500 rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group">
+<div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">📋</span></div>
+<p class="font-medium">Manajemen Waktu</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-amber-500 rounded-full" style="width: 88%;"></div>
+</div>
+</div>
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group">
+<div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">🧠</span></div>
+<p class="font-medium">Berpikir Analitis</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-cyan-500 rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<div class="skill-card glass-effect rounded-2xl p-6 text-center card-hover group">
+<div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-pink-500/20 to-pink-700/5 flex items-center justify-center group-hover:scale-110 transition-transform"><span class="text-2xl">✏️</span></div>
+<p class="font-medium">Teknik Menggambar</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-pink-500 rounded-full" style="width: 90%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Phunk Themes Section -->
+<section id="tema" class="py-20 px-4 relative"></div>
+<p class="font-medium">Teknik Menggambar</p>
+<div class="mt-2 h-1 bg-[var(--secondary-surface)] rounded-full overflow-hidden">
+<div class="h-full bg-pink-500 rounded-full" style="width: 90%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Phunk Themes Section -->
+<section id="tema" class="py-20 px-4 relative"><div class="max-w-6xl mx-auto">
+<div class="text-center mb-16">
+<div class="inline-block px-4 py-2 rounded-full glass-effect mb-4"><span class="text-sm font-tech text-[var(--primary-action)]" data-lang-id="Tema Phunk" data-lang-en="Phunk Themes">Tema Phunk</span>
+</div>
+<h2 class="font-patina text-3xl lg:text-4xl font-bold text-[var(--primary-action)] mb-4" data-lang-id="Era Inspirasi" data-lang-en="Eras of Inspiration">Era Inspirasi</h2>
+<p class="text-[var(--text-color)]/70 max-w-2xl mx-auto" data-lang-id="Setiap era membawa filosofi unik yang menginspirasi cara saya berkarya" data-lang-en="Each era brings a unique philosophy that inspires how I create">Setiap era membawa filosofi unik yang menginspirasi cara saya berkarya</p></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Stonephunk -->
+<div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="stonephunk">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-stone-600/30 to-stone-800/30 flex items-center justify-center"><span class="text-3xl">🪨</span>
+</div>
+<h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Stonephunk</h3><p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Fondasi &amp; Prinsip Dasar" data-lang-en="Foundation &amp; Core Principles">Fondasi &amp; Prinsip Dasar</p>
+</div><!-- Bronzephunk -->
+<div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="bronzephunk">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-600/30 to-amber-800/30 flex items-center justify-center"><span class="text-3xl">🏺</span>
+</div>
+<h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Bronzephunk</h3><p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Awal Eksplorasi Kreatif" data-lang-en="Early Creative Exploration">Awal Eksplorasi Kreatif</p>
+</div><!-- Steamphunk -->
+<div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="steamphunk">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-orange-600/30 to-orange-800/30 flex items-center justify-center"><span class="text-3xl">⚙️</span>
+</div>
+<h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Steamphunk</h3><p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Mekanika &amp; Sistem" data-lang-en="Mechanics &amp; Systems">Mekanika &amp; Sistem</p>
+</div><!-- Decophunk -->
+<div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="decophunk">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-yellow-500/30 to-yellow-700/30 flex items-center justify-center"><span class="text-3xl">🎭</span>
+</div>
+<h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Decophunk</h3><p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Estetika &amp; Desain" data-lang-en="Aesthetics &amp; Design">Estetika &amp; Desain</p>
+</div><!-- Solarpunk -->
+<div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="solarpunk">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-green-500/30 to-green-700/30 flex items-center justify-center"><span class="text-3xl">🌱</span>
+</div>
+<h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Solarpunk</h3><p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Visi Masa Depan Berkelanjutan" data-lang-en="Sustainable Future Vision">Visi Masa Depan Berkelanjutan</p>
+</div><!-- Cyberphunk -->
+<div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="cyberphunk">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-purple-600/30 flex items-center justify-center"><span class="text-3xl">🤖</span>
+</div>
+<h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Cyberphunk</h3><p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Teknologi &amp; AI" data-lang-en="Technology &amp; AI">Teknologi &amp; AI</p>
+</div><!-- Dieselpunk -->
+<div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="dieselpunk">
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-red-700/30 to-gray-800/30 flex items-center justify-center"><span class="text-3xl">🛢️</span>
+</div>
+<h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Dieselpunk</h3><p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Kekuatan &amp; Industrial" data-lang-en="Power &amp; Industrial">Kekuatan &amp; Industrial</p>
+       </div><!-- Clockphunk -->
+       <div class="theme-badge glass-effect rounded-2xl p-6 card-hover cursor-pointer group" data-theme="clockphunk">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-500/30 to-amber-700/30 flex items-center justify-center"><span class="text-3xl">⏰</span>
+        </div>
+        <h3 class="font-patina text-xl font-bold text-center mb-2 group-hover:text-[var(--primary-action)] transition-colors">Clockphunk</h3<p class="text-sm text-center text-[var(--text-color)]/60" data-lang-id="Presisi &amp; Waktu" data-lang-en="Precision &amp; Time">Presisi &amp; Waktu</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Portfolio Section -->
+    <section id="portofolio" class="py-20 px-4 relative bg-[var(--secondary-surface)]/30">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <div class="inline-block px-4py-2 rounded-full glass-effect mb-4"><span class="text-sm font-tech text-[var(--primary-action)]" data-lang-id="Portofolio" data-lang-en="Portfolio">Portofolio</span>
+       </div>
+       <h2 class="font-patina text-3xl lg:text-4xl font-bold text-[var(--primary-action)] mb-4" data-lang-id="Proyek Unggulan" data-lang-en="Featured Projects">Proyek Unggulan</h2></div><!-- Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12"><button class="portfolio-filter px-4 py-2 rounded-full glass-effect hover:bg-[var(--primary-action)] hover:text-[var(--primary-bg)] transition-all text-sm font-medium active" data-filter="all" data-lang-id="Semua" data-lang-en="All">Semua</button> <button class="portfolio-filter px-4 py-2 rounded-full glass-effect hover:bg-[var(--primary-action)] hover:text-[var(--primary-bg)] transition-all text-sm font-medium" data-filter="design" data-lang-id="Desain" data-lang-en="Design">Desain</button> <button class="portfolio-filter px-4 py-2 rounded-full glass-effect hover:bg-[var(--primary-action)] hover:text-[var(--primary-bg)]transition-all text-sm font-medium" data-filter="architecture" data-lang-id="Arsitektur" data-lang-en="Architecture">Arsitektur</button> <button class="portfolio-filter px-4 py-2 rounded-full glass-effect hover:bg-[var(--primary-action)] hover:text-[var(--primary-bg)] transition-all text-sm font-medium" data-filter="art" data-lang-id="Seni" data-lang-en="Art">Seni</button>
+      </div><!-- Project Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid"><!-- Project 1 -->
+       <div class="portfolio-item glass-effect rounded-2xl overflow-hidden card-hover group" data-category="design" data-theme="decophunk"><div class="aspect-video bg-gradient-to-br from-purple-500/20 to-pink-600/20 flex items-center justify-center relative overflow-hidden"><span class="text-6xl group-hover:scale-110 transition-transform">🎨</span>
+         <div class="absolute inset-0 bg-gradient-to-t from-[var(--primary-bg)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between mb-2"><span class="px-2 py-1 text-xs rounded-full bg-purple-500/20 text-purple-400">Decophunk</span> <span class="text-xs text-[var(--text-color)]/50">2024</span>
+         </div><h3 class="font-patina text-lg font-bold mb-2 group-hover:text-[var(--primary-action)] transition-colors">Dua Sisi Kehidupan</h3>
+         <p class="text-sm text-[var(--text-color)]/60 mb-4" data-lang-id="Lukisan refleksi nilai kehidupan dengan warna kontras yang menggambarkan perbedaan dan persatuan" data-lang-en="A painting reflecting life values with contrasting colors depicting differences and unity">Lukisan refleksi nilai kehidupan dengan warna kontras yang menggambarkan perbedaan dan persatuan</p>
+         <div class="flex items-center justify-between"><div class="flex gap-2"><span class="text-xs px-2 py-1 rounded bg-[var(--secondary-surface)]">Seni Lukis</span> <span class="text-xs px-2 py-1 rounded bg-[var(--secondary-surface)]">Individu</span>
+          </div><button class="share-btn text-[var(--secondary-action)] hover:text-[var(--primary-action)] transition-colors">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" /></svg></button>
+         </div>
+        </div>
+       </div><!-- Project 2 -->
+       <div class="portfolio-item glass-effect rounded-2xl overflow-hidden card-hover group" data-category="design" data-theme="solarpunk">
+        <div class="aspect-video bg-gradient-to-br from-green-500/20 to-emerald-600/20 flex items-center justify-center relative overflow-hidden"><span class="text-6xl group-hover:scale-110 transition-transform">🏡</span><div class="absolute inset-0 bg-gradient-to-t from-[var(--primary-bg)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between mb-2"><span class="px-2 py-1 text-xs rounded-full bg-green-500/20 text-green-400">Solarpunk</span> <span class="text-xs text-[var(--text-color)]/50">2024</span>
+         </div>
+         <h3 class="font-patina text-lg font-bold mb-2 group-hover:text-[var(--primary-action)] transition-colors">Rumah Berkelanjutan</h3><p class="text-sm text-[var(--text-color)]/60 mb-4" data-lang-id="Desain konsep rumah ramah lingkungan dengan integrasi teknologi hijau" data-lang-en="Eco-friendly house concept design with green technology integration">Desain konsep rumah ramah lingkungan dengan integrasi teknologi hijau</p>
+         <div class="flex items-center justify-between">
+          <div class="flex gap-2"><span class="text-xs px-2 py-1 rounded bg-[var(--secondary-surface)]">SketchUp</span> <span class="text-xs px-2 py-1 rounded bg-[var(--secondary-surface)]">AutoCAD</span>
+          </div><button class="share-btn text-[var(--secondary-action)] hover:text-[var(--primary-action)] transition-colors"><div class="absolute inset-0 bg-gradient-to-t from-[var(--primary-bg)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between mb-2"><span class="px-2 py-1 text-xs rounded-full bg-green-500/20 text-green-400">Solarpunk</span> <span class="text-xs text-[var(--text-color)]/50">2024</span>
+         </div>
+         <h3 class="font-patina text-lg font-bold mb-2 group-hover:text-[var(--primary-action)] transition-colors">Rumah Berkelanjutan</h3>
